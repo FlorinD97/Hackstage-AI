@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Data is live and per-user (demo store + cookies), so classic dynamic rendering is simpler here.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
