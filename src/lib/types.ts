@@ -200,6 +200,7 @@ export interface UserAchievement {
 export interface InsightsCache {
   artistId: string;
   source: AiSource;
+  model?: string;
   generatedAt: string;
   data: import("./ai/schemas").CommunityInsights;
 }

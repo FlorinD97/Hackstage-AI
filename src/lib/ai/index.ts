@@ -1,5 +1,5 @@
 import "server-only";
-import { structured, aiEnabled, AI_MODEL } from "./provider";
+import { structured, aiEnabled, aiModel, aiProviderLabel } from "./provider";
 import { mockCampaign, mockInsights } from "./mock";
 import { CampaignPlanSchema, CommunityInsightsSchema, type CampaignPlan, type CommunityInsights } from "./schemas";
 import type { AiSource } from "../types";
@@ -11,7 +11,7 @@ export interface AiResult<T> {
 }
 
 export function aiStatus() {
-  return { enabled: aiEnabled(), model: aiEnabled() ? AI_MODEL : "mock" };
+  return { enabled: aiEnabled(), model: aiModel(), provider: aiProviderLabel() };
 }
 
 const CAMPAIGN_SYSTEM = `You are FanStage's campaign strategist for music artists. You turn an artist's plain-language goal into a structured fan engagement campaign.
@@ -32,7 +32,7 @@ export async function generateCampaign(prompt: string, artist: { name: string; g
     schema: CampaignPlanSchema,
     effort: "low",
   });
-  if (ai) return { source: "ai", model: AI_MODEL, data: sanitizeCampaign(ai) };
+  if (ai) return { source: "ai", model: aiModel(), data: sanitizeCampaign(ai) };
   return { source: "mock", model: "mock", data: mockCampaign(prompt, artist.name) };
 }
 
@@ -72,7 +72,7 @@ export async function communityInsights(input: { artistName: string; comments: s
     const ids = new Set(input.submissions.map((s) => s.id));
     return {
       source: "ai",
-      model: AI_MODEL,
+      model: aiModel(),
       data: { ...ai, ideaClusters: ai.ideaClusters.map((c) => ({ ...c, submissionIds: c.submissionIds.filter((id) => ids.has(id)) })) },
     };
   }

@@ -172,7 +172,7 @@ export async function generateInsightsAction() {
     const result = await communityInsights({ artistName: artist.name, comments, submissions });
     mutate((d) => {
       d.insights = d.insights.filter((i) => i.artistId !== artist.id);
-      d.insights.push({ artistId: artist.id, source: result.source, generatedAt: new Date().toISOString(), data: result.data });
+      d.insights.push({ artistId: artist.id, source: result.source, model: result.model, generatedAt: new Date().toISOString(), data: result.data });
     });
     return result;
   });

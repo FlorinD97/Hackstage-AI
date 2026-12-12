@@ -30,8 +30,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <div className="mt-3 md:mt-0"><ArtistNav /></div>
         <div className="mt-6 hidden space-y-2 md:block">
           <div className={`rounded-xl border p-3 text-xs ${ai.enabled ? "border-primary/40 bg-primary/10" : "border-warning/40 bg-warning/10"}`}>
-            <div className="font-semibold">{ai.enabled ? "AI connected" : "Mock AI mode"}</div>
-            <div className="text-muted">{ai.enabled ? ai.model : "Set ANTHROPIC_API_KEY for live AI"}</div>
+            <div className="font-semibold">{ai.enabled ? `${ai.provider} connected` : "Mock AI mode"}</div>
+            <div className="text-muted">{ai.enabled ? ai.model : "Set GEMINI_API_KEY for live AI"}</div>
           </div>
           <Link href={`/`} className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-muted hover:text-foreground"><ExternalLink size={14} />Switch to a fan persona</Link>
           <ResetDemoButton />

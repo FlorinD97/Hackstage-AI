@@ -34,7 +34,7 @@ export default async function Analytics() {
       {d && cache && (
         <>
           <Card className="glow">
-            <div className="flex flex-wrap items-center gap-2"><AiBadge source={cache.source} /><span className="text-xs text-muted">Generated {timeAgo(cache.generatedAt)}</span></div>
+            <div className="flex flex-wrap items-center gap-2"><AiBadge source={cache.source} model={cache.model} /><span className="text-xs text-muted">Generated {timeAgo(cache.generatedAt)}</span></div>
             <p className="mt-3 text-lg leading-relaxed">{d.summary}</p>
           </Card>
 

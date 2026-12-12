@@ -29,7 +29,7 @@ export default async function Landing() {
       <nav className="flex items-center justify-between py-6">
         <Logo />
         <div className="flex items-center gap-2">
-          <Badge tone={ai.enabled ? "primary" : "warning"}>{ai.enabled ? `AI: ${ai.model}` : "AI: mock mode"}</Badge>
+          <Badge tone={ai.enabled ? "primary" : "warning"}>{ai.enabled ? `AI: ${ai.provider} · ${ai.model}` : "AI: mock mode"}</Badge>
         </div>
       </nav>
 
